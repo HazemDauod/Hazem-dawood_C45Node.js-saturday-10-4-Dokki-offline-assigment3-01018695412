@@ -1,13 +1,26 @@
-         ///////  part one 1 /////
- const path = require("node:path")
-const fs = require("node:fs")
-const filePath = path.resolve('./Data.txt')
-const startTime = Date.now()
-const result =fs.readFileSync(filePath, {encoding:"utf-8"})
-console.log({result})
-console.log({endDate : Date.now()- startTime}) 
+const fs = require("node:fs");
+const path = require("node:path");
+
+const filePath = path.resolve("./Data.txt");
 
 
+/*      ///////  part one 1 /////
+
+const readStream = fs.createReadStream(filePath, {
+  encoding: "utf8",
+});
+
+readStream.on("data", (chunk) => {
+  console.log(chunk);
+});
+
+readStream.on("end", () => {
+  console.log("Finished reading file.");
+});
+
+readStream.on("error", (err) => {
+  console.log(err.message);
+});
          ////// part one 2 //////
 
 const path = require("node:path")
@@ -220,9 +233,9 @@ server.listen(PORT, () => {
 
 
 
-3
+
                     /////////// part three ///////
-                    /* Node.js Internals
+                     Node.js Internals
 
 ## 1. What is the Node.js Event Loop? (0.5 Grade)
 
@@ -377,4 +390,4 @@ console.log('This waits for file read');
    - Server can't handle other requests during this time
    - Should be avoided in production except for initialization
 
-**Best Practice:** Always use asynchronous/non-blocking operations in production code to maintain high performance and responsiveness.*/
+**Best Practice:** Always use asynchronous/non-blocking operations in production code to maintain high performance and responsiveness.
